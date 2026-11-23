@@ -3,24 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>{% block title %}Playback{% endblock %}</title>
   <meta name="description" content="{% block description %}{% endblock %}">
 
-  <!-- Google Fonts: Archivo, Inter, JetBrains Mono -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@300;400;700&family=JetBrains+Mono:wght@400;500&display=swap">
 
- 
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
-
+  <!-- Top bar -->
   <header class="site-header">
     <div class="nav-row">
-      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <button class="menu-button open-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
         <svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true">
           <line x1="0" y1="2" x2="28" y2="2" stroke="currentColor" stroke-width="2" />
           <line x1="0" y1="10" x2="28" y2="10" stroke="currentColor" stroke-width="2" />
@@ -28,7 +26,7 @@
         </svg>
       </button>
 
-   <!-- One h1 per page: logo is h1 only on Home -->
+      <!-- Logo: h1 on Home, link on other pages -->
       {% if request.endpoint == "home" %}
         <h1 class="logo"><a href="{{ url_for('home') }}">PLAYBACK</a></h1>
       {% else %}
@@ -37,6 +35,49 @@
     </div>
   </header>
 
+  <!-- Menu -->
+  <div class="menu-overlay" id="menu">
+    <div class="site-header">
+      <div class="nav-row">
+        <button class="menu-button close-menu" type="button" aria-label="Close menu">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <line x1="2" y1="2" x2="20" y2="20" stroke="currentColor" stroke-width="2" />
+            <line x1="20" y1="2" x2="2" y2="20" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+        <a class="logo" href="{{ url_for('home') }}">PLAYBACK</a>
+      </div>
+    </div>
+
+    <nav aria-label="Main menu">
+      <ul class="menu-list">
+        <li>
+          <a class="menu-link" href="{{ url_for('home') }}" {% if request.endpoint == "home" %}aria-current="page"{% endif %}>
+            <span class="menu-index">00</span>
+            <span class="menu-name">Home</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu-link" href="{{ url_for('journal') }}" {% if request.endpoint == "journal" %}aria-current="page"{% endif %}>
+            <span class="menu-index">01</span>
+            <span class="menu-name">Journal</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu-link" href="{{ url_for('epk') }}" {% if request.endpoint == "epk" %}aria-current="page"{% endif %}>
+            <span class="menu-index">02</span>
+            <span class="menu-name">Press Kit</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu-link" href="{{ url_for('contact') }}" {% if request.endpoint == "contact" %}aria-current="page"{% endif %}>
+            <span class="menu-index">03</span>
+            <span class="menu-name">Contact</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
 
   <main>
     {% block content %}{% endblock %}
@@ -49,7 +90,7 @@
         © 2026 PLAYBACK · DESIGNED &amp; DEVELOPED BY STUDIO MU · <a href="{{ url_for('privacy') }}">Privacy policy</a>
       </p>
 
-      <!-- Social icons -->
+      <!-- Social icons (disabled if the link is empty) -->
       <ul class="social-list">
         <li>
           <a class="social-link" href="{{ LINKS.instagram or '#' }}" aria-label="Instagram"
@@ -83,5 +124,6 @@
     </div>
   </footer>
 
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
