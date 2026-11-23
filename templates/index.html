@@ -4,5 +4,74 @@
 {% block description %}Playback is an 8-minute psychological thriller short film. Daniel is editing alone, late at night — but someone is watching.{% endblock %}
 
 {% block content %}
-  <!-- Home content comes in step 5 -->
+
+  <!-- Hero: hidden camera -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="hero-frame" data-state="stby">
+
+      <video class="hero-video" muted playsinline preload="metadata"
+             poster="{{ url_for('static', filename='img/hero-poster-placeholder.png') }}">
+        <source src="{{ url_for('static', filename='video/hero.mp4') }}" type="video/mp4">
+      </video>
+
+      <!-- Camera overlay -->
+      <div class="hero-scanlines" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-rect" aria-hidden="true"></div>
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
+
+      <!-- Labels -->
+      <span class="hero-label hero-cam">CAM 1</span>
+      <span class="hero-label hero-status">
+        <span class="status-stby">STBY</span>
+        <span class="status-rec"><span class="rec-dot"></span>REC</span>
+        <span class="status-end">NO SIGNAL</span>
+      </span>
+      <span class="hero-label hero-timecode">00:00:00:00</span>
+
+      <!-- Standby copy -->
+      <div class="hero-standby">
+        <p class="hero-copy">Daniel is editing alone, late at night. Someone is watching.</p>
+        <p class="hero-hint">
+          <span class="hint-hover">HOVER TO WATCH</span>
+          <span class="hint-tap">TAP TO WATCH</span>
+        </p>
+      </div>
+
+      <!-- Button over the frame, for keyboard and touch -->
+      <button class="hero-button" type="button" aria-label="Watch Daniel through the hidden camera"></button>
+
+      <!-- End panel -->
+      <div class="hero-end">
+        <h2 class="hero-question">Curious to see who is watching him?</h2>
+
+        {% if LINKS.film %}
+          <a class="cta" href="{{ LINKS.film }}" target="_blank" rel="noopener">
+            <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
+              <path d="M0 0L12 7L0 14Z" fill="currentColor" />
+            </svg>
+            WATCH THE FILM
+          </a>
+        {% else %}
+          <button class="cta" type="button" disabled>FILM COMING SOON</button>
+        {% endif %}
+
+        <button class="replay-button" type="button">↻ REPLAY</button>
+      </div>
+    </div>
+
+    <!-- Scroll arrow -->
+    <a class="scroll-arrow" href="#about-film" aria-label="Scroll to the film">
+      <svg width="32" height="80" viewBox="0 0 32 80" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <line x1="16" y1="0" x2="16" y2="78" />
+        <path d="M6 68L16 78L26 68" />
+      </svg>
+    </a>
+  </section>
+
 {% endblock %}
