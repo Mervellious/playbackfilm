@@ -55,7 +55,7 @@
             <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
               <path d="M0 0L12 7L0 14Z" fill="currentColor" />
             </svg>
-            WATCH THE FILM
+            {{ FILM_CTA_LABEL }}
           </a>
         {% else %}
           <button class="cta" type="button" disabled>FILM COMING SOON</button>
@@ -72,6 +72,92 @@
         <path d="M6 68L16 78L26 68" />
       </svg>
     </a>
+  </section>
+
+
+  <!-- The film -->
+  <section class="home-section" id="about-film">
+    <div class="home-section-inner">
+
+      <div class="film-grid">
+        <h2 class="film-title">An 8-minute psychological thriller set in a single edit suite.</h2>
+
+        <div>
+          <p class="film-synopsis">{{ FILM.short_synopsis }}</p>
+
+          <dl class="facts">
+            <div>
+              <dt>GENRE</dt>
+              <dd>{{ FILM.genre }}</dd>
+            </div>
+            <div>
+              <dt>RUNTIME</dt>
+              <dd>{{ FILM.runtime }}</dd>
+            </div>
+            <div>
+              <dt>WRITTEN BY</dt>
+              <dd>{{ FILM.writer }}</dd>
+            </div>
+            <div>
+              <dt>COUNTRY · YEAR</dt>
+              <dd>{{ FILM.country }} · {{ FILM.year }}</dd>
+            </div>
+          </dl>
+
+          <div class="film-button">
+            {% if LINKS.film %}
+              <a class="cta" href="{{ LINKS.film }}" target="_blank" rel="noopener">
+                <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
+                  <path d="M0 0L12 7L0 14Z" fill="currentColor" />
+                </svg>
+                {{ FILM_CTA_LABEL }}
+              </a>
+            {% else %}
+              <button class="cta" type="button" disabled>FILM COMING SOON</button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Trailer -->
+      <div class="trailer">
+        <img class="trailer-poster" src="{{ url_for('static', filename='img/hero-poster-placeholder.png') }}"
+             alt="Daniel alone at his desk in the edit suite">
+
+        <div class="trailer-overlay">
+          {% if TRAILER_URL %}
+            <button class="trailer-play" type="button" aria-label="Play the trailer" data-src="{{ TRAILER_URL }}">
+              <svg width="22" height="26" viewBox="0 0 12 14" aria-hidden="true">
+                <path d="M0 0L12 7L0 14Z" fill="currentColor" />
+              </svg>
+            </button>
+          {% else %}
+            <button class="trailer-play" type="button" aria-label="Trailer coming soon" disabled>
+              <svg width="22" height="26" viewBox="0 0 12 14" aria-hidden="true">
+                <path d="M0 0L12 7L0 14Z" fill="currentColor" />
+              </svg>
+            </button>
+            <p class="trailer-soon">TRAILER COMING SOON</p>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Curious to know more? -->
+  <section class="home-section">
+    <div class="home-section-inner more">
+      <h2 class="more-title">Curious to know more?</h2>
+      <a class="more-link" href="{{ url_for('journal') }}">
+        EXPLORE THE JOURNAL
+        <svg width="64" height="16" viewBox="0 0 64 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="0" y1="8" x2="62" y2="8" />
+          <path d="M55 1L62 8L55 15" />
+        </svg>
+      </a>
+    </div>
   </section>
 
 {% endblock %}
