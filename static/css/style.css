@@ -521,13 +521,13 @@ body.menu-is-open {
   letter-spacing: 0.22em;
 }
 
-/* Touch screens see TAP, mouse users see HOVER */
+/* Touch screens tap, mouse users click */
 .hint-tap {
   display: none;
 }
 
 @media (hover: none) {
-  .hint-hover {
+  .hint-click {
     display: none;
   }
 

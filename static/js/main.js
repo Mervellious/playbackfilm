@@ -45,38 +45,25 @@ if (frame) {
   const heroButton = frame.querySelector(".hero-button");
   const timecode = frame.querySelector(".hero-timecode");
   const replayButton = frame.querySelector(".replay-button");
-  const isTouch = window.matchMedia("(hover: none)").matches;
 
   function goLive() {
-    if (frame.dataset.state !== "end") {
-      frame.dataset.state = "live";
-      video.play().catch(function () {});
-    }
+    frame.dataset.state = "live";
+    video.play().catch(function () {});
   }
 
   function goStandby() {
-    if (frame.dataset.state !== "end") {
-      frame.dataset.state = "stby";
-      video.pause();
-    }
+    frame.dataset.state = "stby";
+    video.pause();
   }
 
-  // Touch: tap to play / pause
-  if (isTouch) {
-    heroButton.addEventListener("click", function () {
-      if (frame.dataset.state === "live") {
-        goStandby();
-      } else {
-        goLive();
-      }
-    });
-  } else {
-    // Mouse and keyboard
-    frame.addEventListener("mouseenter", goLive);
-    frame.addEventListener("mouseleave", goStandby);
-    heroButton.addEventListener("focus", goLive);
-    heroButton.addEventListener("blur", goStandby);
-  }
+  // Click or tap to play / pause
+  heroButton.addEventListener("click", function () {
+    if (frame.dataset.state === "live") {
+      goStandby();
+    } else {
+      goLive();
+    }
+  });
 
   // Timecode HH:MM:SS:FF at 24 fps
   function pad(number) {
@@ -103,7 +90,6 @@ if (frame) {
     frame.dataset.state = "stby";
   });
 }
-
 
 
 // Trailer: show the video when the play button is clicked
