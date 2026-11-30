@@ -937,3 +937,141 @@ body.menu-is-open {
   }
 }
 
+
+
+
+/* ===== Shared: placeholder frame ===== */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(10, 67, 255, 0.45);
+  border-radius: 16px;
+  background: radial-gradient(120% 100% at 50% 0%, rgba(10, 67, 255, 0.22), rgba(7, 32, 68, 0.5) 45%, #04070F);
+  box-shadow: 0 0 60px -14px rgba(10, 67, 255, 0.6);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--label);
+}
+
+
+/* ===== Journal: intro ===== */
+.journal-intro {
+  display: grid;
+  gap: 48px;
+}
+
+.journal-title {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+}
+
+.journal-text,
+.entry-text p {
+  max-width: 60ch;
+  margin: 0;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--soft-white);
+}
+
+.journal-selfie {
+  width: 100%;
+  max-width: 360px;
+  margin: 0;
+}
+
+.journal-selfie .placeholder {
+  aspect-ratio: 3 / 4;
+}
+
+.journal-selfie figcaption {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--label);
+}
+
+
+/* ===== Journal: entries (mobile first) ===== */
+.entry {
+  display: grid;
+  gap: 24px;
+  margin-top: 72px;
+}
+
+.entry-text p + p {
+  margin-top: 16px;
+}
+
+/* Small image: 60% wide, on the right */
+.entry-small {
+  width: 60%;
+  justify-self: end;
+}
+
+.entry-gallery {
+  display: grid;
+  gap: 16px;
+}
+
+.entry-squares {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+
+/* ===== Journal: desktop ===== */
+@media (min-width: 900px) {
+  .journal-intro {
+    grid-template-columns: 1fr 360px;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .entry {
+    grid-template-columns: repeat(12, 1fr);
+    margin-top: 120px;
+  }
+
+  /* Layout "left": big image, text on the right, small image overlapping */
+  .entry-left .entry-big {
+    grid-column: 1 / 8;
+    grid-row: 1;
+  }
+
+  .entry-left .entry-text {
+    grid-column: 8 / 13;
+    grid-row: 1;
+    align-self: center;
+    padding-left: 72px;
+  }
+
+  .entry-left .entry-small {
+    position: relative;
+    z-index: 1;
+    grid-column: 4 / 8;
+    grid-row: 1;
+    align-self: end;
+    justify-self: stretch;
+    width: auto;
+    margin: 0 -48px -64px 0;
+  }
+
+  /* Layout "right": text on the left, images on the right */
+  .entry-right .entry-text {
+    grid-column: 1 / 6;
+  }
+
+  .entry-right .entry-gallery {
+    grid-column: 6 / 13;
+  }
+}

@@ -5,6 +5,50 @@
 
 {% block content %}
   <div class="container">
-    <h1>Hi, I'm [Director name].</h1>
+
+    <!-- Intro -->
+    <section class="journal-intro">
+      <div>
+        <h1 class="journal-title">Hi, I'm {{ FILM.director }}.</h1>
+        <p class="journal-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Curabitur blandit tempus porttitor, nullam quis risus eget urna mollis ornare vel eu leo. Donec ullamcorper nulla non metus auctor fringilla.</p>
+      </div>
+
+      <figure class="journal-selfie">
+        <div class="placeholder">[ ON-SET SELFIE ]</div>
+        <figcaption>[ Caption ]</figcaption>
+      </figure>
+    </section>
+
+    <!-- Journal entries -->
+    {% for entry in journal %}
+      <section class="entry entry-{{ entry.layout }}" id="{{ entry.id }}">
+
+        {% if entry.layout == "left" %}
+          <div class="placeholder entry-big" style="aspect-ratio: {{ entry.images[0] }}">IMAGE</div>
+          <div class="entry-text">
+            {% for paragraph in entry.body %}
+              <p>{{ paragraph }}</p>
+            {% endfor %}
+          </div>
+          <div class="placeholder entry-small" style="aspect-ratio: {{ entry.images[1] }}">IMAGE</div>
+
+        {% else %}
+          <div class="entry-text">
+            {% for paragraph in entry.body %}
+              <p>{{ paragraph }}</p>
+            {% endfor %}
+          </div>
+          <div class="entry-gallery">
+            <div class="placeholder" style="aspect-ratio: {{ entry.images[0] }}">IMAGE</div>
+            <div class="entry-squares">
+              <div class="placeholder" style="aspect-ratio: {{ entry.images[1] }}">IMAGE</div>
+              <div class="placeholder" style="aspect-ratio: {{ entry.images[2] }}">IMAGE</div>
+            </div>
+          </div>
+        {% endif %}
+
+      </section>
+    {% endfor %}
+
   </div>
 {% endblock %}
