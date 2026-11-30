@@ -1,3 +1,4 @@
+
 // Menu
 const menu = document.querySelector("#menu");
 const openButton = document.querySelector(".open-menu");

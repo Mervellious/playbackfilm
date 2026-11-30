@@ -21,13 +21,11 @@ FILM = {
     "director_email": "director@[domain]",
 }
 
-FILM_CTA_LABEL = "WATCH THE FILM"
+FILM_CTA_LABEL = "WATCH NOW"
 
-# Empty = "TRAILER COMING SOON". Use an embed link, e.g. https://www.youtube.com/embed/VIDEO_ID
 TRAILER_URL = ""
 
-# Empty string = not ready yet (shown as disabled)
-LINKS = {"film": "", "instagram": "", "tiktok": "", "imdb": ""}
+LINKS = {"film": "https://vimeo.com/", "instagram": "https://www.instagram.com/", "tiktok": "https://www.tiktok.com/", "imdb": "https://www.imdb.com/"}
 
 # Make the data available in every template
 app.jinja_env.globals["FILM"] = FILM
