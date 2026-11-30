@@ -1341,3 +1341,269 @@ body.menu-is-open {
 }
 
 
+/* ===== Contact: layout ===== */
+.contact {
+  position: relative;
+}
+
+/* Blue glow behind the form */
+.contact-glow {
+  position: absolute;
+  top: 160px;
+  left: 0;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(closest-side, rgba(28, 28, 160, 0.45), rgba(7, 32, 68, 0.3) 55%, transparent);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.contact-title {
+  position: relative;
+  margin: 0 0 48px;
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: clamp(28px, 3.1vw, 44px);
+  line-height: 1.05;
+}
+
+.contact-title-line {
+  display: block;
+}
+
+/* First line stays on one line on wide screens */
+@media (min-width: 1024px) {
+  .contact-title-line {
+    white-space: nowrap;
+  }
+}
+
+.contact-grid {
+  position: relative;
+  display: grid;
+  gap: 48px;
+}
+
+@media (min-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 2fr 1fr;
+    gap: 64px;
+  }
+}
+
+
+/* ===== Contact: form card ===== */
+.contact-card {
+  padding: 40px;
+  border: 1px solid rgba(10, 67, 255, 0.45);
+  border-radius: 16px;
+  background: radial-gradient(120% 100% at 50% 0%, rgba(10, 67, 255, 0.22), rgba(7, 32, 68, 0.5) 45%, #04070F);
+  box-shadow: 0 0 60px -14px rgba(10, 67, 255, 0.6);
+}
+
+.field {
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 10px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--label);
+}
+
+/* Name and email side by side (stacked on mobile) */
+.field-row {
+  display: grid;
+  column-gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Text fields */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(176, 176, 176, 0.25);
+  border-radius: 10px;
+  background: rgba(2, 4, 10, 0.6);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--electric);
+}
+
+/* Field with an error */
+.contact-form [aria-invalid="true"] {
+  border-color: #FF6B6B;
+}
+
+.field-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #FF8A8A;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+
+/* ===== Contact: topic chips ===== */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Hide the real radio button but keep it usable with the keyboard */
+.chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgba(10, 67, 255, 0.5);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: border-color 250ms, box-shadow 250ms, background 250ms;
+}
+
+@media (hover: hover) {
+  .chip:hover span {
+    border-color: var(--electric);
+    box-shadow: 0 0 18px -4px rgba(10, 67, 255, 0.8);
+  }
+}
+
+/* Selected chip: filled blue */
+.chip input:checked + span {
+  border-color: var(--electric);
+  background: var(--electric);
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--electric-light);
+  outline-offset: 6px;
+}
+
+
+/* ===== Contact: consent, honeypot, button ===== */
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft-white);
+  cursor: pointer;
+}
+
+.consent input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--electric);
+}
+
+/* Moved off screen so people never see it */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-submit {
+  margin-top: 8px;
+}
+
+
+/* ===== Contact: direct contacts ===== */
+.contact-direct dl {
+  margin: 0;
+}
+
+.direct-row {
+  margin-bottom: 28px;
+}
+
+.direct-row dt {
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--label);
+}
+
+.direct-row dd {
+  margin: 0;
+  font-size: 17px;
+}
+
+.icon-list {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 44 x 44 blue glow icon buttons */
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(10, 67, 255, 0.7);
+  border-radius: 12px;
+  background: radial-gradient(120% 120% at 50% 50%, rgba(10, 67, 255, 0.3) 0%, rgba(7, 32, 68, 0.75) 60%, #04070F 100%);
+  box-shadow: 0 0 34px -4px rgba(10, 67, 255, 0.8), inset 0 0 12px rgba(10, 67, 255, 0.3);
+  color: var(--white);
+}
+
+
+/* ===== Contact: mobile ===== */
+@media (max-width: 767px) {
+  .contact-card {
+    padding: 24px;
+  }
+
+  .contact-submit {
+    width: 100%;
+  }
+}
+

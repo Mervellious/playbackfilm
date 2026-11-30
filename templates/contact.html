@@ -4,7 +4,133 @@
 {% block description %}Get in touch with the Playback team about festivals, press, distribution, or just to say hi.{% endblock %}
 
 {% block content %}
-  <div class="container">
-    <h1>Have a question, a festival enquiry, or just want to get in touch? Drop us a message.</h1>
+  <div class="container contact">
+    <div class="contact-glow" aria-hidden="true"></div>
+
+    <h1 class="contact-title">
+      <span class="contact-title-line">Have a question, a festival enquiry, or just want to get in touch?</span>
+      <span class="contact-title-line">Drop us a message.</span>
+    </h1>
+
+    <div class="contact-grid">
+
+      <!-- Form card -->
+      <div class="contact-card">
+        <form class="contact-form" method="post" action="{{ url_for('contact') }}" novalidate>
+
+          <!-- Topic chips -->
+          <fieldset class="field">
+            <legend class="field-label">What's it about?</legend>
+            <div class="chips">
+              {% for topic in topics %}
+                <label class="chip">
+                  <input type="radio" name="topic" value="{{ topic }}" {% if values.topic == topic %}checked{% endif %}>
+                  <span>{{ topic }}</span>
+                </label>
+              {% endfor %}
+            </div>
+            <p class="field-error" id="topic-error">{{ errors.topic }}</p>
+          </fieldset>
+
+          <!-- Name and email -->
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="100"
+                     value="{{ values.name }}" aria-describedby="name-error"
+                     {% if errors.name %}aria-invalid="true"{% endif %}>
+              <p class="field-error" id="name-error">{{ errors.name }}</p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254"
+                     value="{{ values.email }}" aria-describedby="email-error"
+                     {% if errors.email %}aria-invalid="true"{% endif %}>
+              <p class="field-error" id="email-error">{{ errors.email }}</p>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="field">
+            <label class="field-label" for="message">Your message</label>
+            <textarea id="message" name="message" rows="6" maxlength="5000"
+                      aria-describedby="message-error"
+                      {% if errors.message %}aria-invalid="true"{% endif %}>{{ values.message }}</textarea>
+            <p class="field-error" id="message-error">{{ errors.message }}</p>
+          </div>
+
+          <!-- Consent -->
+          <div class="field">
+            <label class="consent">
+              <input id="consent" name="consent" type="checkbox" value="yes"
+                     aria-describedby="consent-error"
+                     {% if values.consent %}checked{% endif %}
+                     {% if errors.consent %}aria-invalid="true"{% endif %}>
+              <span>I agree that Playback can store my message to reply to me.</span>
+            </label>
+            <p class="field-error" id="consent-error">{{ errors.consent }}</p>
+          </div>
+
+          <!-- Honeypot: hidden from people, bots fill it in -->
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- Time spent on the form (filled in by contact.js) -->
+          <input type="hidden" name="elapsed" value="">
+
+          <button class="cta contact-submit" type="submit">SEND MESSAGE</button>
+        </form>
+      </div>
+
+      <!-- Direct contacts -->
+      <aside class="contact-direct" aria-label="Direct contacts">
+        <dl>
+          <div class="direct-row">
+            <dt>DIRECTOR</dt>
+            <dd><a href="mailto:{{ FILM.director_email }}">{{ FILM.director_email }}</a></dd>
+          </div>
+          <div class="direct-row">
+            <dt>PRESS</dt>
+            <dd><a href="mailto:{{ FILM.press_email }}">{{ FILM.press_email }}</a></dd>
+          </div>
+          <div class="direct-row">
+            <dt>FOLLOW</dt>
+            <dd>
+              <ul class="icon-list">
+                <li>
+                  <a class="icon-button" href="{{ LINKS.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="icon-button" href="{{ LINKS.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
+                      <path d="M14 3c.6 2.6 2.6 4.4 5 4.5" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="icon-button" href="{{ LINKS.imdb }}" target="_blank" rel="noopener" aria-label="IMDb">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <rect x="2" y="6" width="20" height="12" rx="2" />
+                      <path d="M6 10v4M9 14v-4l1.5 2.5L12 10v4M15 10v4h1a2 2 0 0 0 0-4h-1" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+
+    </div>
   </div>
 {% endblock %}

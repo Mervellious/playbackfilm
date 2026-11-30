@@ -15,10 +15,10 @@ FILM = {
     "language": "English",
     "writer": "Shae Rozar",
     "director": "Shae Rozar",
-    "logline": "A filmmaker editing alone finds footage of himself in his own room — recorded ten minutes in the future. Every clip he watches comes true.",
+    "logline": "A filmmaker editing alone finds footage of himself in his own room, recorded eight minutes in the future. Every clip he watches comes true.",
     "short_synopsis": "Late at night, alone in his edit suite, exhausted filmmaker Daniel finds clips on his timeline that he never shot: footage of his own room, ten minutes in the future. Every clip plays out exactly as recorded. The harder he tries to break the sequence, the deeper he falls into a time loop of his own making.",
-    "press_email": "press@[domain]",
-    "director_email": "director@[domain]",
+   "press_email": "press@playbackfilm.com",
+    "director_email": "hi@playbackfilm.com",
 }
 
 FILM_CTA_LABEL = "WATCH NOW"
@@ -173,6 +173,9 @@ STILLS = [
 
 ]
 
+ # Contact form topics
+TOPICS = ["FESTIVAL", "PRESS", "DISTRIBUTION", "JUST SAYING HI"]
+
 # Make the data available in every template
 app.jinja_env.globals["FILM"] = FILM
 app.jinja_env.globals["FILM_CTA_LABEL"] = FILM_CTA_LABEL
@@ -199,7 +202,7 @@ def epk():
 
 @app.route("/contact")
 def contact():
-    return render_template("contact.html")
+    return render_template("contact.html", topics=TOPICS, values={}, errors={})
 
 
 @app.route("/privacy")
