@@ -598,13 +598,7 @@ body.menu-is-open {
   }
 }
 
-/* Scroll arrow */
-.scroll-arrow {
-  position: relative;
-  margin-top: 32px;
-  color: var(--white);
-  filter: drop-shadow(0 0 6px rgba(10, 67, 255, 0.9));
-}
+
 
 
 /* ===== Home: hero states ===== */
@@ -837,6 +831,19 @@ body.menu-is-open {
     color: var(--electric-text);
     text-shadow: 0 0 18px rgba(10, 67, 255, 0.9), 0 0 60px rgba(10, 67, 255, 0.75);
   }
+}
+
+
+/* MovieCat link on Home: same font as "Curious to know more?" */
+
+.film-heading .featured-link {
+  font-family: var(--font-display);
+  font-stretch: 87%;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 /* Two columns on tablet and desktop */
