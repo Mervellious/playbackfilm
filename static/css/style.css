@@ -803,8 +803,40 @@ body.menu-is-open {
   line-height: 1.4;
 }
 
-.film-button {
-  margin-top: 32px;
+
+/* Outbound link under the facts (same style as EXPLORE THE JOURNAL) */
+
+/* Left column: title on top, MovieCat link at the bottom */
+.film-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .film-heading {
+    justify-content: space-between;
+  }
+}
+
+/* Outbound link (same style as EXPLORE THE JOURNAL) */
+
+.featured-link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 250ms, text-shadow 250ms;
+}
+
+@media (hover: hover) {
+  .featured-link:hover {
+    color: var(--electric-text);
+    text-shadow: 0 0 18px rgba(10, 67, 255, 0.9), 0 0 60px rgba(10, 67, 255, 0.75);
+  }
 }
 
 /* Two columns on tablet and desktop */

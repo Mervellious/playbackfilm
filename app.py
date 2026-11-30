@@ -1,7 +1,7 @@
 import os
 import re
 
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for , Response
 from flask_wtf.csrf import CSRFProtect
 
 app = Flask(__name__)
@@ -14,6 +14,10 @@ csrf = CSRFProtect(app)
 
 
 # ----- Site data -----
+
+
+# The live address of the site (used in the sitemap and canonical links)
+SITE_URL = "https://playbackfilm.onrender.com"
 
 FILM = {
     "title": "Playback",
@@ -31,7 +35,7 @@ FILM = {
     "director_email": "hi@playbackfilm.com",
 }
 
-FILM_CTA_LABEL = "WATCH NOW"
+FILM_CTA_LABEL = "WATCH THE FILM"
 
 # Empty = "TRAILER COMING SOON". Use an embed link, e.g. https://www.youtube.com/embed/VIDEO_ID
 TRAILER_URL = ""
@@ -191,6 +195,7 @@ app.jinja_env.globals["FILM"] = FILM
 app.jinja_env.globals["FILM_CTA_LABEL"] = FILM_CTA_LABEL
 app.jinja_env.globals["TRAILER_URL"] = TRAILER_URL
 app.jinja_env.globals["LINKS"] = LINKS
+app.jinja_env.globals["SITE_URL"] = SITE_URL
 
 
 # ----- Contact form helpers -----
@@ -304,3 +309,21 @@ def contact():
 @app.route("/privacy")
 def privacy():
     return render_template("privacy.html")
+
+    
+
+# ----- SEO files -----
+
+# Sitemap for search engines
+@app.route("/sitemap.xml")
+def sitemap():
+    pages = ["/", "/journal", "/epk", "/contact", "/privacy"]
+    xml = render_template("sitemap.xml", site_url=SITE_URL, pages=pages)
+    return Response(xml, mimetype="application/xml")
+
+
+# Tells search engines they can crawl the site and where the sitemap is
+@app.route("/robots.txt")
+def robots():
+    text = "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.xml\n"
+    return Response(text, mimetype="text/plain")

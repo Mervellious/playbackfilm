@@ -80,7 +80,12 @@
     <div class="home-section-inner">
 
       <div class="film-grid">
-        <h2 class="film-title">An 8-minute psychological thriller set in a single edit suite.</h2>
+                <div class="film-heading">
+          <h2 class="film-title">An 8-minute psychological thriller set in a single edit suite.</h2>
+
+          <!-- Outbound link to a site that features the film -->
+          <a class="featured-link" href="https://moviecats.netlify.app/" target="_blank" rel="noopener">Playback is featured on MovieCat ↗</a>
+        </div>
 
         <div>
           <p class="film-synopsis">{{ FILM.short_synopsis }}</p>
@@ -104,16 +109,7 @@
             </div>
           </dl>
 
-      {% if LINKS.film %}
-            <div class="film-button">
-              <a class="cta" href="{{ LINKS.film }}" target="_blank" rel="noopener">
-                <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
-                  <path d="M0 0L12 7L0 14Z" fill="currentColor" />
-                </svg>
-                {{ FILM_CTA_LABEL }}
-              </a>
-            </div>
-          {% endif %}
+
         </div>
       </div>
 
