@@ -1,20 +1,22 @@
 {% extends "base.html" %}
 
 {% block title %}Journal · Playback{% endblock %}
-{% block description %}Behind the scenes of Playback: the director's journal from the shoot.{% endblock %}
+{% block description %}Director's Diary: how we shot Playback, an 8-minute psychological thriller short film, in one room, in one day.{% endblock %}
 
 {% block content %}
   <div class="container">
 
     <!-- Intro -->
     <section class="journal-intro">
-      <div>
-        <h1 class="journal-title">Hi, I'm {{ FILM.director }}.</h1>
-        <p class="journal-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Curabitur blandit tempus porttitor, nullam quis risus eget urna mollis ornare vel eu leo. Donec ullamcorper nulla non metus auctor fringilla.</p>
+      <div class="journal-text">
+        <h1 class="journal-title">Hi, I'm Shae.</h1>
+        {% for paragraph in intro %}
+          <p>{{ paragraph }}</p>
+        {% endfor %}
       </div>
 
       <figure class="journal-selfie">
-        <div class="placeholder">[ ON-SET SELFIE ]</div>
+        <div class="placeholder">IMAGE</div>
         <figcaption>[ Caption ]</figcaption>
       </figure>
     </section>
@@ -23,29 +25,36 @@
     {% for entry in journal %}
       <section class="entry entry-{{ entry.layout }}" id="{{ entry.id }}">
 
-        {% if entry.layout == "left" %}
-          <div class="placeholder entry-big" style="aspect-ratio: {{ entry.images[0] }}">IMAGE</div>
-          <div class="entry-text">
-            {% for paragraph in entry.body %}
-              <p>{{ paragraph }}</p>
-            {% endfor %}
-          </div>
-          <div class="placeholder entry-small" style="aspect-ratio: {{ entry.images[1] }}">IMAGE</div>
+        {% for title in entry.titles %}
+          <h2 class="entry-heading entry-title">{{ title }}</h2>
+        {% endfor %}
 
-        {% else %}
-          <div class="entry-text">
-            {% for paragraph in entry.body %}
-              <p>{{ paragraph }}</p>
-            {% endfor %}
-          </div>
-          <div class="entry-gallery">
-            <div class="placeholder" style="aspect-ratio: {{ entry.images[0] }}">IMAGE</div>
-            <div class="entry-squares">
-              <div class="placeholder" style="aspect-ratio: {{ entry.images[1] }}">IMAGE</div>
-              <div class="placeholder" style="aspect-ratio: {{ entry.images[2] }}">IMAGE</div>
+        <div class="entry-text">
+          <!-- Image sits inside the text so the text can wrap around it -->
+          {% if entry.images %}
+            <div class="placeholder entry-image" style="aspect-ratio: {{ entry.images[0] }}">IMAGE</div>
+          {% endif %}
+
+          {% for section in entry.sections %}
+            <div class="entry-section">
+              {% if section.heading %}
+                <h2 class="entry-heading">{{ section.heading }}</h2>
+              {% endif %}
+
+              {% for paragraph in section.paragraphs %}
+                <p>{{ paragraph }}</p>
+              {% endfor %}
+
+              {% if section.list %}
+                <ul class="entry-list">
+                  {% for item in section.list %}
+                    <li>{{ item }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
             </div>
-          </div>
-        {% endif %}
+          {% endfor %}
+        </div>
 
       </section>
     {% endfor %}

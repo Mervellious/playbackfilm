@@ -956,7 +956,8 @@ body.menu-is-open {
 }
 
 
-/* ===== Journal: intro ===== */
+
+ /* ===== Journal: intro ===== */
 .journal-intro {
   display: grid;
   gap: 48px;
@@ -971,8 +972,10 @@ body.menu-is-open {
   line-height: 1;
 }
 
-.journal-text,
-.entry-text p {
+/* Body text */
+.journal-text p,
+.entry-text p,
+.entry-list {
   max-width: 60ch;
   margin: 0;
   font-weight: 300;
@@ -981,9 +984,15 @@ body.menu-is-open {
   color: var(--soft-white);
 }
 
+.journal-text p + p,
+.entry-section p + p,
+.entry-section p + .entry-list {
+  margin-top: 16px;
+}
+
 .journal-selfie {
   width: 100%;
-  max-width: 360px;
+  max-width: 280px;
   margin: 0;
 }
 
@@ -1003,75 +1012,81 @@ body.menu-is-open {
 /* ===== Journal: entries (mobile first) ===== */
 .entry {
   display: grid;
-  gap: 24px;
+  gap: 32px;
   margin-top: 72px;
 }
 
-.entry-text p + p {
-  margin-top: 16px;
+.entry-section + .entry-section {
+  margin-top: 40px;
 }
 
-/* Small image: 60% wide, on the right */
-.entry-small {
-  width: 60%;
-  justify-self: end;
+.entry-heading {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.1;
 }
 
-.entry-gallery {
-  display: grid;
-  gap: 16px;
+/* Titles at the top of an entry */
+.entry-title {
+  margin: 0;
 }
 
-.entry-squares {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+.entry-list {
+  padding-left: 20px;
+}
+
+.entry-list li + li {
+  margin-top: 8px;
+}
+
+/* Text across the full width */
+.entry-full p,
+.entry-right p,
+.entry-wide p,
+.entry-wide .entry-list {
+  max-width: none;
+}
+
+/* Mobile: space under the image */
+.entry-image {
+  margin-bottom: 32px;
 }
 
 
 /* ===== Journal: desktop ===== */
 @media (min-width: 900px) {
+  /* Text and selfie close together */
   .journal-intro {
-    grid-template-columns: 1fr 360px;
+    grid-template-columns: minmax(0, 640px) 280px;
+    justify-content: start;
     align-items: center;
     gap: 64px;
   }
 
   .entry {
     grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
     margin-top: 120px;
   }
 
-  /* Layout "left": big image, text on the right, small image overlapping */
-  .entry-left .entry-big {
-    grid-column: 1 / 8;
-    grid-row: 1;
+  /* Titles: full width, one line */
+  .entry-title {
+    grid-column: 1 / 13;
+    white-space: nowrap;
   }
 
-  .entry-left .entry-text {
-    grid-column: 8 / 13;
-    grid-row: 1;
-    align-self: center;
-    padding-left: 72px;
+  .entry-text,
+  .entry-wide .entry-text {
+    grid-column: 1 / 13;
   }
 
-  .entry-left .entry-small {
-    position: relative;
-    z-index: 1;
-    grid-column: 4 / 8;
-    grid-row: 1;
-    align-self: end;
-    justify-self: stretch;
-    width: auto;
-    margin: 0 -48px -64px 0;
-  }
-
-  /* Layout "right": text on the left, images on the right */
-  .entry-right .entry-text {
-    grid-column: 1 / 6;
-  }
-
-  .entry-right .entry-gallery {
-    grid-column: 6 / 13;
+    /* Layout "right": image on the right, text wraps around and continues below */
+  .entry-right .entry-image {
+    float: right;
+    width: 50%;
+    margin: 0 0 24px 48px;
   }
 }

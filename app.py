@@ -14,7 +14,7 @@ FILM = {
     "country": "United Kingdom",
     "language": "English",
     "writer": "Shae Rozar",
-    "director": "[Director name]",
+    "director": "Shae Rozar",
     "logline": "A filmmaker editing alone finds footage of himself in his own room — recorded ten minutes in the future. Every clip he watches comes true.",
     "short_synopsis": "Late at night, alone in his edit suite, exhausted filmmaker Daniel finds clips on his timeline that he never shot: footage of his own room, ten minutes in the future. Every clip plays out exactly as recorded. The harder he tries to break the sequence, the deeper he falls into a time loop of his own making.",
     "press_email": "press@[domain]",
@@ -34,27 +34,114 @@ LINKS = {
     "imdb": "https://www.imdb.com/",
 }
 
-# Journal entries (placeholder text for now)
+  # Journal intro and entries
+JOURNAL_INTRO = [
+    "Every industry has a side you don't always get to see. 🎬",
+    "Through Director's Diary, I'm sharing mine as a filmmaker: real experiences, honest insights, useful knowledge, and things I've learned along the way.",
+    "No lectures, just perspectives from behind the camera.",
+    "We shot Playback, an 8-minute psychological thriller short film, in one edit suite at SAE Institute London, in one day, on a Blackmagic camera. Here's how that day actually went.",
+]
+
 JOURNAL = [
     {
-        "id": "day-01",
-        "layout": "left",
-        "body": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.",
+        "id": "before-the-shoot",
+        "layout": "full",
+        "titles": ["Before the shoot: where the short film idea came from"],
+        "images": [],
+        "sections": [
+            {
+                "heading": "",
+                "paragraphs": [
+                    "I wrote Playback in the kind of room it's set in. If you've ever edited a film at 9pm, you know it: cold coffee, a timeline that won't behave, the hum of the computer tower. One night I caught myself thinking, what if a clip showed up on my timeline that I never imported? That question became the whole short film idea.",
+                    "The first version was bigger. Daniel ran out into a corridor, and there was a second character on the phone. I cut both. The rule I gave myself was one actor, one room, one day. A single-location short film can look like a budget compromise, but this story is about being trapped. Leaving the room would have let the tension out. And some of the best short films I've watched never leave one space.",
+                    "One room also keeps the numbers realistic. Whether you're looking at BFI short film funding or crowdfunding, a script with one actor and one location is much easier to fund and schedule.",
+                    "Our producer Jarred Du Toit and I broke the script down into 30 shots. Karim Habib came on as 1st AD and also recorded sound, which on a small short film production is a very normal double job. We grouped the shots into three blocks: the \"future footage\" and wide masters, then Chris's close-ups, then the monitor and prop inserts.",
+                ],
+                "list": [],
+            },
         ],
-        "images": ["4 / 5", "3 / 2"],
     },
     {
-        "id": "day-02",
+        "id": "shoot-day",
         "layout": "right",
-        "body": [
-            "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit.",
-            "Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat.",
+        "titles": [
+            "17 November, 12:00: crew call, here we go!",
+            "Filmmaking tip: shooting a night scene in the afternoon",
         ],
-        "images": ["16 / 9", "1 / 1", "1 / 1"],
+        "images": ["16 / 9"],
+        "sections": [
+            {
+                "heading": "",
+                "paragraphs": [
+                    "The script says NIGHT. We shot from 1pm to 5pm. We blacked out the window and let the monitors do most of the lighting, with one soft lamp on the desk for Daniel's face. When your film is set in an edit suite, the screens are your key light.",
+                ],
+                "list": [],
+            },
+            {
+                "heading": "Why we shot the ending first",
+                "paragraphs": [
+                    "In the story, the room ends up wrecked: a lamp on the floor, papers everywhere. Once you knock that lamp over, you can't get the clean room back without losing time to reset. So the first thing we shot was the \"future footage\" with the room still tidy. We also took continuity photos of the desk during setup, which saved us twice later in the day.",
+                    "It felt strange. Chris played Daniel's last moments before his first ones. Shooting out of order is normal in filmmaking, but in a story about time loops it was a bit too fitting.",
+                ],
+                "list": [],
+            },
+            {
+                "heading": "The Blackmagic camera and the screens",
+                "paragraphs": [
+                    "There were two cameras in the room: the Blackmagic we were shooting on, and the \"dead\" camera on the tripod that belongs to the story. More than once someone tried to check the wrong one.",
+                    "Filming monitors is harder than it looks. Our first test shots had a faint flicker on the screens. We fixed it by adjusting the shutter and turning the monitor brightness down, so the screen image didn't burn out next to Chris's face. My advice: test your screens on camera before the shoot day, not at 13:05 with your actor waiting.",
+                ],
+                "list": [],
+            },
+            {
+                "heading": "16:30: room tone and backups",
+                "paragraphs": [
+                    "The last half hour was pickups, one minute of room tone and footage checks. If you've never recorded room tone: everyone stands completely still while sound records the empty room. It feels silly, and your editor will thank you for it.",
+                    "We backed up all the footage before anyone touched a cable. Then we struck the set and cleaned the room. It's a working edit suite, and someone else needed it the next morning. Wrap was at 17:30.",
+                ],
+                "list": [],
+            },
+        ],
+    },
+    {
+        "id": "what-i-learned",
+        "layout": "wide",
+        "titles": [],
+        "images": [],
+        "sections": [
+            {
+                "heading": "What I learned: short film tips for new filmmakers",
+                "paragraphs": [],
+                "list": [
+                    "One location is a writing decision, not only a budget one. If the story is about being trapped, the walls do half the work.",
+                    "Schedule by the state of the set, not script order. Clean room first, wrecked room last.",
+                    "Test your screens on camera before the shoot. Flicker and blown-out monitors are easy to fix in prep and painful to fix in post.",
+                    "Make props safe for the room. A paper cup instead of a glass kept the shoot calm.",
+                    "Always record room tone. One awkward minute of silence saves hours in the edit.",
+                    "Read the boring part of the call sheet. Transport, weather and the nearest hospital only feel unimportant until you need them.",
+                ],
+            },
+            {
+                "heading": "Learning filmmaking in London",
+                "paragraphs": [
+                    "I made Playback as a student at SAE Institute London. If you're searching for filmmaking classes near you, my honest advice is to look at what kit and rooms a course lets you book. Having an edit suite for a full day is what made this short film possible.",
+                ],
+                "list": [],
+            },
+            {
+                "heading": "What's next: post-production and festivals",
+                "paragraphs": [
+                    "Now Playback goes into post-production, which means I'm back in an edit suite late at night. I'm trying not to think about it too much. 😅",
+                    "Once it's finished, we'd love to take it to short film festivals, and the London Short Film Festival is top of my list.",
+                    "In the next Director's Diary I'll share how the edit and sound design are coming together, including how we're building those distorted \"future footage\" echoes. Follow along here on the journal.",
+                ],
+                "list": [],
+            },
+        ],
     },
 ]
+
+
 
 # Make the data available in every template
 app.jinja_env.globals["FILM"] = FILM
@@ -72,7 +159,7 @@ def home():
 
 @app.route("/journal")
 def journal():
-    return render_template("journal.html", journal=JOURNAL)
+    return render_template("journal.html", intro=JOURNAL_INTRO, journal=JOURNAL)
 
 
 @app.route("/epk")
