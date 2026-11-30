@@ -141,6 +141,38 @@ JOURNAL = [
     },
 ]
 
+# Press Kit data
+
+CREDITS = [
+    {"role": "Director", "name": FILM["director"]},
+    {"role": "Actor", "name": "Chris"},
+    {"role": "Writer", "name": FILM["writer"]},
+    {"role": "Producer", "name": "Jarred Du Toit"},
+    {"role": "Director of Photography", "name": "Jarred Du Toit"},
+    {"role": "Editor", "name": "Shae Rozar"},
+    {"role": "1st AD & Sound", "name": "Karim Habib"},
+]
+
+TECH_SPECS = [
+    {"label": "Runtime", "value": FILM["runtime"]},
+    {"label": "Aspect ratio", "value": "[TBC]"},
+    {"label": "Shooting format", "value": "[TBC]"},
+    {"label": "Sound", "value": "[TBC]"},
+    {"label": "Language", "value": FILM["language"]},
+    {"label": "Subtitles", "value": "[TBC]"},
+    {"label": "Country", "value": FILM["country"]},
+    {"label": "Year", "value": FILM["year"]},
+]
+
+STILLS = [
+    {"file": "still-01.jpg", "alt": "Still 1 from Playback"},
+    {"file": "still-02.jpg", "alt": "Still 2 from Playback"},
+    {"file": "still-03.jpg", "alt": "Still 3 from Playback"},
+    {"file": "still-04.jpg", "alt": "Still 4 from Playback"},
+    {"file": "still-05.jpg", "alt": "Still 5 from Playback"},
+
+]
+
 # Make the data available in every template
 app.jinja_env.globals["FILM"] = FILM
 app.jinja_env.globals["FILM_CTA_LABEL"] = FILM_CTA_LABEL
@@ -162,7 +194,7 @@ def journal():
 
 @app.route("/epk")
 def epk():
-    return render_template("epk.html")
+    return render_template("epk.html", credits=CREDITS, specs=TECH_SPECS, stills=STILLS)
 
 
 @app.route("/contact")

@@ -4,10 +4,113 @@
 {% block description %}Press kit for Playback (2026): key facts, synopsis, cast and crew, stills, posters and press contact.{% endblock %}
 
 {% block content %}
-  <div class="container">
-
-    <!-- Hidden on screen, but read by screen readers and search engines -->
-     
+  <div class="container epk">
     <h1 class="visually-hidden">Playback — Press Kit</h1>
+
+    <!-- Key facts -->
+    <section class="epk-section">
+      <h2 class="epk-label">KEY FACTS</h2>
+      <dl class="spec-list">
+        <div class="spec-row"><dt>Title</dt><dd>{{ FILM.title }}</dd></div>
+        <div class="spec-row"><dt>Genre</dt><dd>{{ FILM.genre }}</dd></div>
+        <div class="spec-row"><dt>Runtime</dt><dd>{{ FILM.runtime }}</dd></div>
+        <div class="spec-row"><dt>Year</dt><dd>{{ FILM.year }}</dd></div>
+        <div class="spec-row"><dt>Country</dt><dd>{{ FILM.country }}</dd></div>
+        <div class="spec-row"><dt>Language</dt><dd>{{ FILM.language }}</dd></div>
+      </dl>
+    </section>
+
+    <!-- Synopsis -->
+    <section class="epk-section">
+      <h2 class="epk-label">SYNOPSIS</h2>
+      <div>
+        <p class="epk-lead">{{ FILM.logline }}</p>
+        <p class="epk-text">{{ FILM.short_synopsis }}</p>
+      </div>
+    </section>
+
+        <!-- Cast and crew -->
+    <section class="epk-section">
+      <h2 class="epk-label">CAST &amp; CREW</h2>
+      <dl class="spec-list">
+        {% for person in credits %}
+          <div class="spec-row"><dt>{{ person.role }}</dt><dd>{{ person.name }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+
+    <!-- Stills gallery -->
+    <section class="epk-section">
+      <h2 class="epk-label">STILLS</h2>
+      <div class="gallery">
+
+              <div class="viewer">
+          <img class="viewer-image"
+               src="{{ url_for('static', filename='presskit/stills/' + stills[0].file) }}"
+               alt="{{ stills[0].alt }}">
+        </div>
+
+        <div class="strip-row">
+          <button class="arrow-button prev-still" type="button" aria-label="Previous still" disabled>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M10 2L4 8L10 14" />
+            </svg>
+          </button>
+
+          <div class="strip">
+            {% for still in stills %}
+              <button class="thumb{% if loop.first %} is-active{% endif %}" type="button"
+                      aria-label="Show still {{ loop.index }}"
+                      {% if loop.first %}aria-current="true"{% endif %}
+                      data-src="{{ url_for('static', filename='presskit/stills/' + still.file) }}"
+                      data-alt="{{ still.alt }}">
+                <img src="{{ url_for('static', filename='presskit/stills/' + still.file) }}" alt="">
+              </button>
+            {% endfor %}
+          </div>
+
+          <button class="arrow-button next-still" type="button" aria-label="Next still">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 2L12 8L6 14" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+        <!-- Poster -->
+    <section class="epk-section">
+      <h2 class="epk-label">POSTER</h2>
+      <img class="poster"
+           src="{{ url_for('static', filename='presskit/film-poster.jpeg') }}"
+           alt="Playback film poster">
+    </section>
+
+    <!-- Technical specs -->
+    <section class="epk-section">
+      <h2 class="epk-label">TECHNICAL SPECS</h2>
+      <dl class="spec-list">
+        {% for spec in specs %}
+          <div class="spec-row"><dt>{{ spec.label }}</dt><dd>{{ spec.value }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+
+    <!-- Press contact -->
+    <section class="epk-section">
+      <h2 class="epk-label">PRESS CONTACT</h2>
+      <div>
+        <a class="press-email" href="mailto:{{ FILM.press_email }}">{{ FILM.press_email }}</a>
+        <p class="epk-text press-note">Screeners available on request for festivals and press.</p>
+        <a class="cta cta-small" href="{{ url_for('static', filename='presskit/playback-presskit.zip') }}" download>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M7 1V10M3 6L7 10L11 6M1 13H13" />
+          </svg>
+          DOWNLOAD FULL PRESS KIT (.ZIP)
+        </a>
+      </div>
+    </section>
+
   </div>
 {% endblock %}

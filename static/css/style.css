@@ -1107,3 +1107,237 @@ body.menu-is-open {
     margin: 0 0 24px 48px;
   }
 }
+
+  
+
+/* ===== Press Kit: sections ===== */
+.epk {
+  padding-top: 48px;
+}
+
+/* Row: small label on the left, content on the right */
+.epk-section {
+  display: grid;
+  gap: 16px;
+  padding: 56px 0;
+  border-top: var(--line);
+}
+
+/* First section: no top line */
+.epk-section:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.epk-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--label);
+}
+
+
+/* ===== Press Kit: label / value lists ===== */
+.spec-list {
+  margin: 0;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.spec-row + .spec-row {
+  border-top: var(--line);
+}
+
+.spec-row dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.spec-row dd {
+  margin: 0;
+  font-size: 17px;
+}
+
+
+/* ===== Press Kit: synopsis and text ===== */
+.epk-lead {
+  margin: 0 0 20px;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.epk-text {
+  max-width: 65ch;
+  margin: 0;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--soft-white);
+}
+
+
+
+
+
+/* ===== Press Kit: stills gallery ===== */
+.viewer {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(10, 67, 255, 0.7);
+  border-radius: 2px;
+  background: var(--frame-bg);
+  box-shadow: 0 0 40px -6px rgba(10, 67, 255, 0.55);
+}
+
+.viewer-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+
+/* Arrows at the two ends, thumbnails in the middle */
+.strip-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* One row of thumbnails that scrolls sideways, scrollbar hidden */
+.strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* About 4 thumbnails visible */
+.thumb {
+  flex: 0 0 calc((100% - 36px) / 4);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  background: none;
+  cursor: pointer;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb.is-active {
+  border-color: var(--electric);
+}
+
+/* Focus outline inside, so the strip doesn't cut it off */
+.thumb:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Small glow buttons */
+.arrow-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(10, 67, 255, 0.7);
+  border-radius: 12px;
+  background: radial-gradient(120% 120% at 50% 50%, rgba(10, 67, 255, 0.3) 0%, rgba(7, 32, 68, 0.75) 60%, #04070F 100%);
+  box-shadow: 0 0 34px -4px rgba(10, 67, 255, 0.8), inset 0 0 12px rgba(10, 67, 255, 0.3);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.arrow-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+
+/* ===== Press Kit: poster ===== */
+.poster {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: 2px;
+}
+
+
+
+/* ===== Press Kit: press contact ===== */
+.press-email {
+  font-size: 19px;
+}
+
+.press-note {
+  margin-top: 12px;
+}
+
+/* Smaller version of the glow button */
+.cta-small {
+  min-height: 44px;
+  margin-top: 24px;
+  padding: 0 20px;
+  font-size: 12px;
+}
+
+
+/* ===== Press Kit: desktop ===== */
+@media (min-width: 900px) {
+  .epk-section {
+    grid-template-columns: 1fr 3fr;
+    gap: 32px;
+  }
+
+  
+}
+
+
+/* ===== Press Kit: mobile ===== */
+@media (max-width: 767px) {
+  .epk {
+    padding-top: 32px;
+  }
+
+  .spec-row {
+    grid-template-columns: 120px 1fr;
+  }
+
+  /* About 3 thumbnails visible */
+  .thumb {
+    flex-basis: calc((100% - 24px) / 3);
+  }
+
+  .press-email {
+    font-size: 17px;
+  }
+}
+
+

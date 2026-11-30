@@ -106,3 +106,70 @@ if (trailerButton) {
     document.querySelector(".trailer").replaceChildren(iframe);
   });
 }
+
+
+
+// Stills gallery (only on the Press Kit page)
+const gallery = document.querySelector(".gallery");
+
+if (gallery) {
+  const viewerImage = gallery.querySelector(".viewer-image");
+  const thumbs = gallery.querySelectorAll(".thumb");
+  const prevButton = gallery.querySelector(".prev-still");
+  const nextButton = gallery.querySelector(".next-still");
+  let current = 0;
+
+  function showStill(index) {
+    current = index;
+    const thumb = thumbs[index];
+
+    // Show the still in the big viewer
+    viewerImage.src = thumb.dataset.src;
+    viewerImage.alt = thumb.dataset.alt;
+
+    // Move the blue frame to the active thumb
+    for (const item of thumbs) {
+      item.classList.remove("is-active");
+      item.removeAttribute("aria-current");
+    }
+    thumb.classList.add("is-active");
+    thumb.setAttribute("aria-current", "true");
+
+    // Keep the active thumb visible in the strip
+    thumb.scrollIntoView({ block: "nearest", inline: "nearest" });
+
+    // No wrap-around: disable the arrows at the ends
+    prevButton.disabled = index === 0;
+    nextButton.disabled = index === thumbs.length - 1;
+  }
+
+  // Arrow buttons
+  prevButton.addEventListener("click", function () {
+    if (current > 0) {
+      showStill(current - 1);
+    }
+  });
+
+  nextButton.addEventListener("click", function () {
+    if (current < thumbs.length - 1) {
+      showStill(current + 1);
+    }
+  });
+
+  // Click a thumb
+  for (let i = 0; i < thumbs.length; i++) {
+    thumbs[i].addEventListener("click", function () {
+      showStill(i);
+    });
+  }
+
+  // Left / right keys
+  gallery.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft" && current > 0) {
+      showStill(current - 1);
+    }
+    if (event.key === "ArrowRight" && current < thumbs.length - 1) {
+      showStill(current + 1);
+    }
+  });
+}
