@@ -34,7 +34,7 @@ LINKS = {
     "imdb": "https://www.imdb.com/",
 }
 
-  # Journal intro and entries
+# Journal intro and entries
 JOURNAL_INTRO = [
     "Every industry has a side you don't always get to see. 🎬",
     "Through Director's Diary, I'm sharing mine as a filmmaker: real experiences, honest insights, useful knowledge, and things I've learned along the way.",
@@ -46,6 +46,7 @@ JOURNAL = [
     {
         "id": "before-the-shoot",
         "layout": "full",
+        "banner": "",
         "titles": ["Before the shoot: where the short film idea came from"],
         "images": [],
         "sections": [
@@ -64,10 +65,8 @@ JOURNAL = [
     {
         "id": "shoot-day",
         "layout": "right",
-        "titles": [
-            "17 November, 12:00: crew call, here we go!",
-            "Filmmaking tip: shooting a night scene in the afternoon",
-        ],
+        "banner": "17 November, 12:00: crew call, here we go!",
+        "titles": ["Filmmaking tip: shooting a night scene in the afternoon"],
         "images": ["16 / 9"],
         "sections": [
             {
@@ -106,6 +105,7 @@ JOURNAL = [
     {
         "id": "what-i-learned",
         "layout": "wide",
+        "banner": "",
         "titles": [],
         "images": [],
         "sections": [
@@ -140,8 +140,6 @@ JOURNAL = [
         ],
     },
 ]
-
-
 
 # Make the data available in every template
 app.jinja_env.globals["FILM"] = FILM

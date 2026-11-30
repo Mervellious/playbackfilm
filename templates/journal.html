@@ -25,6 +25,10 @@
     {% for entry in journal %}
       <section class="entry entry-{{ entry.layout }}" id="{{ entry.id }}">
 
+         {% if entry.banner %}
+          <h2 class="entry-banner">{{ entry.banner }}</h2>
+        {% endif %}
+
         {% for title in entry.titles %}
           <h2 class="entry-heading entry-title">{{ title }}</h2>
         {% endfor %}
