@@ -1,6 +1,16 @@
-from flask import Flask, render_template
+import os
+import re
+
+from flask import Flask, render_template, request, redirect, url_for
+from flask_wtf.csrf import CSRFProtect
 
 app = Flask(__name__)
+
+# Secret key for CSRF protection 
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-secret-key")
+
+#  CSRF check to every form POST
+csrf = CSRFProtect(app)
 
 
 # ----- Site data -----
@@ -183,6 +193,69 @@ app.jinja_env.globals["TRAILER_URL"] = TRAILER_URL
 app.jinja_env.globals["LINKS"] = LINKS
 
 
+# ----- Contact form helpers -----
+
+EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+TIMECODE_PATTERN = r"^\d{2}:\d{2}:\d{2}:\d{2}$"
+
+
+def check_contact_form(form):
+    """Read the form and return the values and any error messages."""
+    values = {
+        "topic": form.get("topic", ""),
+        "name": form.get("name", "").strip(),
+        "email": form.get("email", "").strip(),
+        "message": form.get("message", "").strip(),
+        "consent": form.get("consent", "") == "yes",
+    }
+    errors = {}
+
+    if values["topic"] not in TOPICS:
+        errors["topic"] = "Choose what your message is about."
+
+    if values["name"] == "":
+        errors["name"] = "Enter your name."
+    elif len(values["name"]) > 100:
+        errors["name"] = "Keep your name under 100 characters."
+
+    if values["email"] == "":
+        errors["email"] = "Enter your email address."
+    elif len(values["email"]) > 254 or not re.match(EMAIL_PATTERN, values["email"]):
+        errors["email"] = "Enter a valid email address, like name@example.com."
+
+    if values["message"] == "":
+        errors["message"] = "Write your message."
+    elif len(values["message"]) > 5000:
+        errors["message"] = "Keep your message under 5000 characters."
+
+    if not values["consent"]:
+        errors["consent"] = "Tick the box so we can store your message and reply."
+
+    return values, errors
+
+
+def save_contact_message(data):
+    """For now, print the message. The database comes later."""
+    print("New contact message:", data)
+
+
+def make_timecode(elapsed_text):
+    """Turn seconds (e.g. '84.3') into HH:MM:SS:FF at 24 fps."""
+    try:
+        seconds = float(elapsed_text)
+    except ValueError:
+        return "00:00:00:00"
+
+    if not (0 <= seconds < 360000):
+        return "00:00:00:00"
+
+    hours = int(seconds // 3600)
+    minutes = int(seconds % 3600 // 60)
+    secs = int(seconds % 60)
+    frames = int((seconds % 1) * 24)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d}:{frames:02d}"
+
+
 # ----- Pages -----
 
 @app.route("/")
@@ -200,9 +273,32 @@ def epk():
     return render_template("epk.html", credits=CREDITS, specs=TECH_SPECS, stills=STILLS)
 
 
-@app.route("/contact")
+
+@app.route("/contact", methods=["GET", "POST"])
 def contact():
-    return render_template("contact.html", topics=TOPICS, values={}, errors={})
+    if request.method == "POST":
+        timecode = make_timecode(request.form.get("elapsed", ""))
+
+        # Honeypot: a bot filled in the hidden field, so pretend it worked and save nothing
+        if request.form.get("website", "") != "":
+            return redirect(url_for("contact", sent=1, tc=timecode))
+
+        values, errors = check_contact_form(request.form)
+
+        # Errors: show the form again with the values kept
+        if errors:
+            return render_template("contact.html", topics=TOPICS, values=values, errors=errors)
+
+        save_contact_message(values)
+        return redirect(url_for("contact", sent=1, tc=timecode))
+
+    # GET: show the form, or the success state after a redirect
+    sent = request.args.get("sent") == "1"
+    timecode = request.args.get("tc", "")
+    if not re.match(TIMECODE_PATTERN, timecode):
+        timecode = "00:00:00:00"
+
+    return render_template("contact.html", topics=TOPICS, values={}, errors={}, sent=sent, timecode=timecode)
 
 
 @app.route("/privacy")

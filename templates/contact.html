@@ -14,75 +14,91 @@
 
     <div class="contact-grid">
 
-      <!-- Form card -->
+   
+             
+              <!-- Form card -->
       <div class="contact-card">
-        <form class="contact-form" method="post" action="{{ url_for('contact') }}" novalidate>
 
-          <!-- Topic chips -->
-          <fieldset class="field">
-            <legend class="field-label">What's it about?</legend>
-            <div class="chips">
-              {% for topic in topics %}
-                <label class="chip">
-                  <input type="radio" name="topic" value="{{ topic }}" {% if values.topic == topic %}checked{% endif %}>
-                  <span>{{ topic }}</span>
-                </label>
-              {% endfor %}
+        {% if sent %}
+          <!-- Success state -->
+          <div class="contact-success">
+            <p class="success-timecode"><span class="rec-dot" aria-hidden="true"></span>{{ timecode }}</p>
+            <h2 class="success-title">Message recorded.</h2>
+            <p class="success-text">We'll get back to you soon.</p>
+            <a class="success-link" href="{{ url_for('contact') }}">SEND ANOTHER MESSAGE</a>
+          </div>
+
+        {% else %}
+          <form class="contact-form" method="post" action="{{ url_for('contact') }}" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <!-- Topic chips -->
+            <fieldset class="field">
+              <legend class="field-label">What's it about?</legend>
+              <div class="chips">
+                {% for topic in topics %}
+                  <label class="chip">
+                    <input type="radio" name="topic" value="{{ topic }}" {% if values.topic == topic %}checked{% endif %}>
+                    <span>{{ topic }}</span>
+                  </label>
+                {% endfor %}
+              </div>
+              <p class="field-error" id="topic-error">{{ errors.topic }}</p>
+            </fieldset>
+
+            <!-- Name and email -->
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="100"
+                       value="{{ values.name }}" aria-describedby="name-error"
+                       {% if errors.name %}aria-invalid="true"{% endif %}>
+                <p class="field-error" id="name-error">{{ errors.name }}</p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254"
+                       value="{{ values.email }}" aria-describedby="email-error"
+                       {% if errors.email %}aria-invalid="true"{% endif %}>
+                <p class="field-error" id="email-error">{{ errors.email }}</p>
+              </div>
             </div>
-            <p class="field-error" id="topic-error">{{ errors.topic }}</p>
-          </fieldset>
 
-          <!-- Name and email -->
-          <div class="field-row">
+            <!-- Message -->
             <div class="field">
-              <label class="field-label" for="name">Name</label>
-              <input id="name" name="name" type="text" autocomplete="name" maxlength="100"
-                     value="{{ values.name }}" aria-describedby="name-error"
-                     {% if errors.name %}aria-invalid="true"{% endif %}>
-              <p class="field-error" id="name-error">{{ errors.name }}</p>
+              <label class="field-label" for="message">Your message</label>
+              <textarea id="message" name="message" rows="6" maxlength="5000"
+                        aria-describedby="message-error"
+                        {% if errors.message %}aria-invalid="true"{% endif %}>{{ values.message }}</textarea>
+              <p class="field-error" id="message-error">{{ errors.message }}</p>
             </div>
 
+            <!-- Consent -->
             <div class="field">
-              <label class="field-label" for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" maxlength="254"
-                     value="{{ values.email }}" aria-describedby="email-error"
-                     {% if errors.email %}aria-invalid="true"{% endif %}>
-              <p class="field-error" id="email-error">{{ errors.email }}</p>
+              <label class="consent">
+                <input id="consent" name="consent" type="checkbox" value="yes"
+                       aria-describedby="consent-error"
+                       {% if values.consent %}checked{% endif %}
+                       {% if errors.consent %}aria-invalid="true"{% endif %}>
+                <span>I agree that Playback can store my message to reply to me.</span>
+              </label>
+              <p class="field-error" id="consent-error">{{ errors.consent }}</p>
             </div>
-          </div>
 
-          <!-- Message -->
-          <div class="field">
-            <label class="field-label" for="message">Your message</label>
-            <textarea id="message" name="message" rows="6" maxlength="5000"
-                      aria-describedby="message-error"
-                      {% if errors.message %}aria-invalid="true"{% endif %}>{{ values.message }}</textarea>
-            <p class="field-error" id="message-error">{{ errors.message }}</p>
-          </div>
+            <!-- Honeypot: hidden from people, bots fill it in -->
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
 
-          <!-- Consent -->
-          <div class="field">
-            <label class="consent">
-              <input id="consent" name="consent" type="checkbox" value="yes"
-                     aria-describedby="consent-error"
-                     {% if values.consent %}checked{% endif %}
-                     {% if errors.consent %}aria-invalid="true"{% endif %}>
-              <span>I agree that Playback can store my message to reply to me.</span>
-            </label>
-            <p class="field-error" id="consent-error">{{ errors.consent }}</p>
-          </div>
+            <!-- Time spent on the form (filled in by contact.js) -->
+            <input type="hidden" name="elapsed" value="">
 
-          <!-- Honeypot: hidden from people, bots fill it in -->
-          <div class="honeypot" aria-hidden="true">
-            <label for="website">Website</label>
-            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
+            <button class="cta contact-submit" type="submit">SEND MESSAGE</button>
+          </form>
+        {% endif %}
 
-          <!-- Time spent on the form (filled in by contact.js) -->
-          <input type="hidden" name="elapsed" value="">
-
-          <button class="cta contact-submit" type="submit">SEND MESSAGE</button>
-        </form>
       </div>
 
       <!-- Direct contacts -->
