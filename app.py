@@ -141,6 +141,7 @@ JOURNAL = [
                     "I made Playback as a student at SAE Institute London. If you're searching for filmmaking classes near you, my honest advice is to look at what kit and rooms a course lets you book. Having an edit suite for a full day is what made this short film possible.",
                 ],
                 "list": [],
+                                "link": {"text": "Visit SAE Institute London ↗", "url": "https://sae.edu/gbr/campuses/london-campus"},
             },
             {
                 "heading": "What's next: post-production and festivals",
