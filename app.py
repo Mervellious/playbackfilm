@@ -179,12 +179,11 @@ TECH_SPECS = [
 ]
 
 STILLS = [
-    {"file": "still-01.jpg", "alt": "Still 1 from Playback"},
-    {"file": "still-02.jpg", "alt": "Still 2 from Playback"},
-    {"file": "still-03.jpg", "alt": "Still 3 from Playback"},
-    {"file": "still-04.jpg", "alt": "Still 4 from Playback"},
-    {"file": "still-05.jpg", "alt": "Still 5 from Playback"},
-
+    {"file": "still-01.jpg", "alt": "Daniel frowning at his desk, seen from above"},
+    {"file": "still-02.jpg", "alt": "Daniel staring at the screen between two monitors"},
+    {"file": "still-03.jpg", "alt": "Over-the-shoulder view of Daniel editing"},
+    {"file": "still-04.jpg", "alt": "Daniel in a hood in the doorway, holding a tripod"},
+    {"file": "still-05.jpg", "alt": "Daniel from behind, alone at his editing desk"},
 ]
 
  # Contact form topics

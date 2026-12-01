@@ -55,6 +55,11 @@
                   {% endfor %}
                 </ul>
               {% endif %}
+
+
+              {% if section.link %}
+                <a class="featured-link entry-link" href="{{ section.link.url }}" target="_blank" rel="noopener">{{ section.link.text }}</a>
+              {% endif %}
             </div>
           {% endfor %}
         </div>

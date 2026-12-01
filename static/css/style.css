@@ -1092,6 +1092,11 @@ body.menu-is-open {
   margin-top: 8px;
 }
 
+
+/* Link at the end of a journal section */
+.entry-link {
+  margin-top: 20px;
+}
 /* Text across the full width */
 .entry-full p,
 .entry-right p,
