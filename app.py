@@ -80,7 +80,7 @@ JOURNAL = [
         "id": "shoot-day",
         "layout": "right",
         "banner": "17 November, 12:00: crew call, here we go!",
-        "titles": ["Filmmaking tip: shooting a night scene in the afternoon"],
+        "titles": ["Filmmaking: shooting a night scene in the afternoon"],
         "images": ["16 / 9"],
         "sections": [
             {
