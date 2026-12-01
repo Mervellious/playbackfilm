@@ -1106,6 +1106,17 @@ body.menu-is-open {
 }
 
 
+/* Link to the contact page at the end of the journal */
+.journal-contact {
+  margin: 72px 0 0;
+}
+
+@media (min-width: 900px) {
+  .journal-contact {
+    margin-top: 120px;
+  }
+}
+
 /* ===== Journal: desktop ===== */
 @media (min-width: 900px) {
   /* Text and selfie close together */

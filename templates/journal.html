@@ -59,8 +59,19 @@
           {% endfor %}
         </div>
 
-      </section>
+            </section>
     {% endfor %}
+
+    <!-- Internal link to the contact page -->
+    <p class="journal-contact">
+      <a class="more-link" href="{{ url_for('contact') }}">
+        GET IN TOUCH
+        <svg width="64" height="16" viewBox="0 0 64 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="0" y1="8" x2="62" y2="8" />
+          <path d="M55 1L62 8L55 15" />
+        </svg>
+      </a>
+    </p>
 
   </div>
 {% endblock %}
