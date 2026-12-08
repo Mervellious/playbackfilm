@@ -25,14 +25,14 @@
       <h2 class="epk-label">SYNOPSIS</h2>
       <div>
         <p class="epk-lead">{{ FILM.logline }}</p>
-        <p class="epk-text">{{ FILM.short_synopsis }}</p>
+        <p class="epk-text">{{ FILM.synopsis }}</p>
       </div>
     </section>
 
         <!-- Cast and crew -->
     <section class="epk-section">
       <h2 class="epk-label">CAST &amp; CREW</h2>
-      <dl class="spec-list">
+      <dl class="spec-list credits-list">
         {% for person in credits %}
           <div class="spec-row"><dt>{{ person.role }}</dt><dd>{{ person.name }}</dd></div>
         {% endfor %}

@@ -1796,3 +1796,13 @@ body.menu-is-open {
     margin-left: calc(320px + 48px);
   }
 }
+/* Cast & crew: wider role column so long roles stay on one line */
+@media (min-width: 768px) {
+  .credits-list .spec-row {
+    grid-template-columns: 380px 1fr;
+  }
+
+  .credits-list dt {
+    white-space: nowrap;
+  }
+}

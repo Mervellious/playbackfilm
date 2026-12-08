@@ -29,9 +29,10 @@ FILM = {
     "language": "English",
     "writer": "Shae Rozar",
     "director": "Shae Rozar",
-    "logline": "A filmmaker editing alone finds footage of himself in his own room, recorded eight minutes in the future. Every clip he watches comes true.",
+    "logline": "A filmmaker editing alone finds footage of himself in his own room, recorded two minutes in the future. Every clip he watches comes true. By the time he understands what's happening, it's already too late to stop it.",
     "short_synopsis": "Late at night, alone in his edit suite, exhausted filmmaker Daniel finds clips on his timeline that he never shot: footage of his own room, ten minutes in the future. Every clip plays out exactly as recorded. The harder he tries to break the sequence, the deeper he falls into a time loop of his own making.",
-   "press_email": "press.playbackshort@gmail.com",
+    "synopsis": "At 21:37, an exhausted filmmaker, Daniel, sets up an unpowered camera with no SD card in a dark edit suite and begins working on a Premiere Pro timeline. Preceded by an unexplained ripple in his cup of water, a mysterious video file suddenly appears on his track, showing him sitting in the exact same room two minutes in the future. As the clock hits 21:39, Daniel tries to resist the footage, but more clips appear and play on their own. As the clips escalate, revealing a disturbed room and a shadowy figure behind him, Daniel holds down the PC power button to kill the screen, but the monitor flickers back on by itself. A final clip shows his future self walking up behind the chair and placing a hand on his shoulder. At that exact moment, a real hand grabs him in the dark, and the empty camera's red recording light blinks on.",
+    "press_email": "press.playbackshort@gmail.com",
     "director_email": "playbackshort@gmail.com",
 }
 
@@ -159,23 +160,22 @@ JOURNAL = [
 # Press Kit data
 
 CREDITS = [
-    {"role": "Director", "name": FILM["director"]},
-    {"role": "Actor", "name": "Chris"},
-    {"role": "Writer", "name": FILM["writer"]},
-    {"role": "Producer", "name": "Jarred Du Toit"},
-    {"role": "Director of Photography", "name": "Jarred Du Toit"},
-    {"role": "Editor", "name": "Shae Rozar"},
-    {"role": "1st AD & Sound", "name": "Karim Habib"},
+    
+    {"role": "Director & Writer", "name": "Shae Rozar"},
+    {"role": "Lead Actor", "name": "Christopher Alexander Spurgeon"},
+    {"role": "Producer, DOP & Editor", "name": "Jarred Du Toit"},
+    {"role": "1st Assistant Director & Sound Recordist", "name": "Karim Habib"},
 ]
+
 # Crew page data
 CREW = [
     {
-        "role": "Director",
+        "role": "Director & Writer",
         "name": "Shae Rozar",
         "bio": "Shae Rozar is the director of Playback, guiding the film's shoot. Shae focused on performance-driven tension, claustrophobic framing, and the escalating paranoia of isolation.",
     },
     {
-        "role": "DOP & Editor",
+        "role": "Producer, DOP & Editor",
         "name": "Jarred Du Toit",
         "bio": "Jarred Du Toit is both the Producer and Editor on Playback. Overseeing the production workflow and post-production assembly, he shapes the pacing, timeline glitches, and suspense of the cut.",
     },
@@ -192,14 +192,14 @@ CREW = [
 ]
 
 TECH_SPECS = [
-    {"label": "Runtime", "value": FILM["runtime"]},
-    {"label": "Aspect ratio", "value": "[TBC]"},
-    {"label": "Shooting format", "value": "[TBC]"},
-    {"label": "Sound", "value": "[TBC]"},
-    {"label": "Language", "value": FILM["language"]},
-    {"label": "Subtitles", "value": "[TBC]"},
-    {"label": "Country", "value": FILM["country"]},
-    {"label": "Year", "value": FILM["year"]},
+    {"label": "Runtime", "value": "8 Minutes"},
+    {"label": "Genre", "value": "Psychological / Supernatural Thriller"},
+    {"label": "Shooting Format", "value": "4K"},
+    {"label": "Exhibition Formats", "value": "2K DCP, Apple ProRes, H.264 MP4 Screeners"},
+    {"label": "Audio", "value": "48kHz / 24-bit Stereo & M&E Stems"},
+    {"label": "Language", "value": "English"},
+    {"label": "Country of Production", "value": "United Kingdom"},
+    {"label": "Target Premiere", "value": "FrightFest / Fantasia International Film Festival"},
 ]
 
 STILLS = [
