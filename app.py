@@ -31,8 +31,8 @@ FILM = {
     "director": "Shae Rozar",
     "logline": "A filmmaker editing alone finds footage of himself in his own room, recorded eight minutes in the future. Every clip he watches comes true.",
     "short_synopsis": "Late at night, alone in his edit suite, exhausted filmmaker Daniel finds clips on his timeline that he never shot: footage of his own room, ten minutes in the future. Every clip plays out exactly as recorded. The harder he tries to break the sequence, the deeper he falls into a time loop of his own making.",
-   "press_email": "press@playbackfilm.com",
-    "director_email": "hi@playbackfilm.com",
+   "press_email": "press.playbackshort@gmail.com",
+    "director_email": "playbackshort@gmail.com",
 }
 
 FILM_CTA_LABEL = "WATCH THE FILM"
