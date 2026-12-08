@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Meet the Crew · Playback Short Film{% endblock %}
+{% block description %}Meet the crew behind Playback, an 8-minute psychological thriller short film shot in one day at SAE Institute London.{% endblock %}
+
+{% block content %}
+  <div class="container">
+
+    <h1 class="crew-title">The people behind the footage.</h1>
+
+    <!-- Crew members -->
+    <section class="crew-list">
+      {% for person in crew %}
+        <article class="crew-member">
+          <div class="placeholder crew-photo">IMAGE</div>
+
+          <div class="crew-text">
+            <p class="crew-role">{{ person.role }}</p>
+            <h2 class="crew-name">{{ person.name }}</h2>
+            <p>{{ person.bio }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+
+  </div>
+{% endblock %}

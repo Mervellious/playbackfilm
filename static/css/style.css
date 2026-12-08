@@ -1757,3 +1757,42 @@ body.menu-is-open {
   letter-spacing: 0.14em;
   color: var(--label);
 }
+
+/* Crew page */
+.crew-title {
+  margin-bottom: 48px;
+}
+
+.crew-list {
+  display: grid;
+  gap: 64px;
+}
+
+.crew-member {
+  display: grid;
+  gap: 24px;
+}
+
+.crew-photo {
+  aspect-ratio: 4 / 5;
+  max-width: 320px;
+}
+
+.crew-role {
+  text-transform: uppercase;
+}
+.crew-text {
+  max-width: 500px;
+}
+
+@media (min-width: 900px) {
+  .crew-member {
+    grid-template-columns: 320px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .crew-title {
+    margin-left: calc(320px + 48px);
+  }
+}

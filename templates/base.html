@@ -6,7 +6,7 @@
   <title>{% block title %}Playback{% endblock %}</title>
   <meta name="description" content="{% block description %}{% endblock %}">
     <link rel="canonical" href="{{ SITE_URL }}{{ request.path }}">
-      <link rel="canonical" href="{{ SITE_URL }}{{ request.path }}">
+      
 
   <!-- Google Search Console verification -->
  
@@ -70,14 +70,20 @@
           </a>
         </li>
         <li>
-          <a class="menu-link" href="{{ url_for('epk') }}" {% if request.endpoint == "epk" %}aria-current="page"{% endif %}>
+                    <a class="menu-link" href="{{ url_for('epk') }}" {% if request.endpoint == "epk" %}aria-current="page"{% endif %}>
             <span class="menu-index">02</span>
             <span class="menu-name">Press Kit</span>
           </a>
         </li>
         <li>
-          <a class="menu-link" href="{{ url_for('contact') }}" {% if request.endpoint == "contact" %}aria-current="page"{% endif %}>
+          <a class="menu-link" href="{{ url_for('crew') }}" {% if request.endpoint == "crew" %}aria-current="page"{% endif %}>
             <span class="menu-index">03</span>
+            <span class="menu-name">Meet the Crew</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu-link" href="{{ url_for('contact') }}" {% if request.endpoint == "contact" %}aria-current="page"{% endif %}>
+            <span class="menu-index">04</span>
             <span class="menu-name">Contact</span>
           </a>
         </li>

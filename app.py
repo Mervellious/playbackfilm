@@ -167,6 +167,29 @@ CREDITS = [
     {"role": "Editor", "name": "Shae Rozar"},
     {"role": "1st AD & Sound", "name": "Karim Habib"},
 ]
+# Crew page data
+CREW = [
+    {
+        "role": "Director",
+        "name": "Shae Rozar",
+        "bio": "Shae Rozar is the director of Playback, guiding the film's shoot. Shae focused on performance-driven tension, claustrophobic framing, and the escalating paranoia of isolation.",
+    },
+    {
+        "role": "DOP & Editor",
+        "name": "Jarred Du Toit",
+        "bio": "Jarred Du Toit is both the Producer and Editor on Playback. Overseeing the production workflow and post-production assembly, he shapes the pacing, timeline glitches, and suspense of the cut.",
+    },
+    {
+        "role": "1st Assistant Director & Sound Recordist",
+        "name": "Karim Habib",
+        "bio": "Karim Habib authored Playback's pre-production logistics like the script breakdown, location risk assessment, shoot schedule and call sheet while running a punctual, hazard-free set at SAE. Doubling as Sound Recordist, he captured the film's room tone and isolated diegetic Foley stems, alongside managing merchandise fulfillment for the crowdfunding campaign.",
+    },
+    {
+        "role": "Lead Actor",
+        "name": "Christopher Alexander Spurgeon",
+        "bio": "Christopher Alexander Spurgeon stars as Daniel (and Future Daniel), carrying Playback's narrative as an exhausted filmmaker editing alone late at night. His performance anchors the film's escalating psychological dread as he confronts future footage of himself in his own edit suite.",
+    },
+]
 
 TECH_SPECS = [
     {"label": "Runtime", "value": FILM["runtime"]},
@@ -277,6 +300,10 @@ def journal():
 def epk():
     return render_template("epk.html", credits=CREDITS, specs=TECH_SPECS, stills=STILLS)
 
+@app.route("/crew")
+def crew():
+    return render_template("crew.html", crew=CREW)
+
 
 
 @app.route("/contact", methods=["GET", "POST"])
@@ -317,7 +344,7 @@ def privacy():
 # Sitemap for search engines
 @app.route("/sitemap.xml")
 def sitemap():
-    pages = ["/", "/journal", "/epk", "/contact", "/privacy"]
+    pages = ["/", "/journal", "/epk", "/crew", "/contact", "/privacy"]
     xml = render_template("sitemap.xml", site_url=SITE_URL, pages=pages)
     return Response(xml, mimetype="application/xml")
 
