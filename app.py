@@ -1,5 +1,7 @@
 import os
 import re
+from datetime import datetime, timezone
+from flask_sqlalchemy import SQLAlchemy
 
 from flask import Flask, render_template, request, redirect, url_for , Response
 from flask_wtf.csrf import CSRFProtect
@@ -9,9 +11,28 @@ app = Flask(__name__)
 # Secret key for CSRF protection 
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-secret-key")
 
-#  CSRF check to every form POST
+#  CSRF check
 csrf = CSRFProtect(app)
+# Database (Neon PostgreSQL)
+db_url = os.environ.get("DATABASE_URL", "")
+db_url = db_url.replace("postgresql://", "postgresql+psycopg://", 1)
+app.config["SQLALCHEMY_DATABASE_URI"] = db_url
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
+db = SQLAlchemy(app)
 
+
+# Press kit downloads table
+class PresskitDownload(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    first_name = db.Column(db.String(50), nullable=False)
+    last_name = db.Column(db.String(50), nullable=False)
+    email = db.Column(db.String(120), nullable=False)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+
+with app.app_context():
+    db.create_all()
 
 # ----- Site data -----
 
@@ -315,7 +336,11 @@ def presskit_download():
     email_ok = re.match(r"[^@\s]+@[^@\s]+\.[^@\s]+$", email)
     if not first_name or not last_name or not email_ok or not consent:
         return redirect(url_for("epk", form_error=1, _anchor="press-contact"))
-   
+  
+    # Save to database
+    download = PresskitDownload(first_name=first_name, last_name=last_name, email=email)
+    db.session.add(download)
+    db.session.commit() 
 
     
     return redirect(url_for("epk", downloaded=1, _anchor="press-contact"))
