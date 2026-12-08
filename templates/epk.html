@@ -97,20 +97,68 @@
       </dl>
     </section>
 
+  
     <!-- Press contact -->
-    <section class="epk-section">
+    <section class="epk-section" id="press-contact">
       <h2 class="epk-label">PRESS CONTACT</h2>
       <div>
         <a class="press-email" href="mailto:{{ FILM.press_email }}">{{ FILM.press_email }}</a>
         <p class="epk-text press-note">Screeners available on request for festivals and press.</p>
-        <a class="cta cta-small" href="{{ url_for('static', filename='presskit/playback-presskit.zip') }}" download>
+        <button class="cta cta-small" type="button" id="presskit-open">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path d="M7 1V10M3 6L7 10L11 6M1 13H13" />
           </svg>
           DOWNLOAD FULL PRESS KIT (.ZIP)
-        </a>
+        </button>
+
+        <!-- Press kit download popup -->
+        <dialog id="presskit-dialog" class="presskit-dialog">
+          <form method="post" action="{{ url_for('presskit_download') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <h2>Download the press kit</h2>
+
+            <label for="first_name">First name</label>
+            <input type="text" id="first_name" name="first_name" maxlength="50" required>
+
+            <label for="last_name">Last name</label>
+            <input type="text" id="last_name" name="last_name" maxlength="50" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" maxlength="120" required>
+
+            
+            <div class="hp-field">
+              <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" name="consent" required>
+              <span>I agree that Playback stores my name and email to see who downloads the press kit. See the <a href="{{ url_for('privacy') }}">Privacy Policy</a>.</span>
+            </label>
+
+            <div class="dialog-actions">
+  <button class="cta cta-small" type="submit">Download</button>
+  <button type="button" id="presskit-close">Cancel</button>
+</div>
+          </form>
+        </dialog>
+                <!-- Messages after the form is sent -->
+                {% if request.args.get("downloaded") %}
+          <!-- Thank-you popup -->
+          <dialog id="presskit-thanks" class="presskit-dialog">
+            <h2>Thank you</h2>
+            <p class="presskit-thanks-text">Your download has started. If it doesn't, <a id="presskit-file" href="{{ url_for('static', filename='presskit/playback-presskit.zip') }}" download>download it here</a>.</p>
+            <div class="dialog-actions">
+              <button class="cta cta-small" type="button" id="presskit-thanks-close">Close</button>
+            </div>
+          </dialog>
+        {% endif %}
+        {% if request.args.get("form_error") %}
+          <p class="presskit-message" role="alert">Please fill in all fields and tick the box, then try again.</p>
+        {% endif %}
+
       </div>
-    </section>
+    </section> 
 
   </div>
 {% endblock %}

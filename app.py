@@ -299,7 +299,26 @@ def journal():
 @app.route("/epk")
 def epk():
     return render_template("epk.html", credits=CREDITS, specs=TECH_SPECS, stills=STILLS)
+# Press kit download form
+@app.route("/presskit", methods=["POST"])
+def presskit_download():
+    first_name = request.form.get("first_name", "").strip()
+    last_name = request.form.get("last_name", "").strip()
+    email = request.form.get("email", "").strip()
+    consent = request.form.get("consent")
 
+    
+    if request.form.get("website"):
+        return redirect(url_for("epk"))
+
+    # Simple validation
+    email_ok = re.match(r"[^@\s]+@[^@\s]+\.[^@\s]+$", email)
+    if not first_name or not last_name or not email_ok or not consent:
+        return redirect(url_for("epk", form_error=1, _anchor="press-contact"))
+   
+
+    
+    return redirect(url_for("epk", downloaded=1, _anchor="press-contact"))
 @app.route("/crew")
 def crew():
     return render_template("crew.html", crew=CREW)
@@ -311,20 +330,20 @@ def contact():
     if request.method == "POST":
         timecode = make_timecode(request.form.get("elapsed", ""))
 
-        # Honeypot: a bot filled in the hidden field, so pretend it worked and save nothing
+
         if request.form.get("website", "") != "":
             return redirect(url_for("contact", sent=1, tc=timecode))
 
         values, errors = check_contact_form(request.form)
 
-        # Errors: show the form again with the values kept
+        # Errors:
         if errors:
             return render_template("contact.html", topics=TOPICS, values=values, errors=errors)
 
         save_contact_message(values)
         return redirect(url_for("contact", sent=1, tc=timecode))
 
-    # GET: show the form, or the success state after a redirect
+    # Success state:
     sent = request.args.get("sent") == "1"
     timecode = request.args.get("tc", "")
     if not re.match(TIMECODE_PATTERN, timecode):
@@ -349,7 +368,7 @@ def sitemap():
     return Response(xml, mimetype="application/xml")
 
 
-# Tells search engines they can crawl the site and where the sitemap is
+
 @app.route("/robots.txt")
 def robots():
     text = "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.xml\n"

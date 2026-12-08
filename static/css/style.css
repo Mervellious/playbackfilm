@@ -1806,3 +1806,103 @@ body.menu-is-open {
     white-space: nowrap;
   }
 }
+/* Press kit popup:  */
+.hp-field { position: absolute; left: -9999px; }
+
+/* Press kit popup */
+.presskit-dialog {
+  width: min(480px, calc(100% - 32px));
+  padding: 32px;
+  background: #000;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.presskit-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.presskit-dialog form {
+  display: grid;
+  gap: 8px;
+}
+
+.presskit-dialog h2 {
+  font-family: var(--font-display);
+  margin-bottom: 16px;
+}
+
+.presskit-dialog label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.presskit-dialog input[type="text"],
+.presskit-dialog input[type="email"] {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font: inherit;
+}
+
+.presskit-dialog input:focus {
+  outline: 2px solid var(--electric);
+  outline-offset: 2px;
+}
+
+/* Consent checkbox row */
+.presskit-dialog .consent {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 8px 0 16px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--label);
+}
+
+.presskit-dialog .consent a {
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Buttons */
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+#presskit-close {
+  background: none;
+  border: none;
+  color: var(--label);
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+#presskit-close:hover {
+  color: #fff;
+}
+/* Press kit message */
+.presskit-message {
+  margin-top: 16px;
+}
+/* Thank-you popup text */
+.presskit-thanks-text {
+  margin-bottom: 24px;
+}
+
+.presskit-thanks-text a {
+  color: #fff;
+}

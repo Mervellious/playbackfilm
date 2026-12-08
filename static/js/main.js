@@ -171,5 +171,40 @@ if (gallery) {
     if (event.key === "ArrowRight" && current < thumbs.length - 1) {
       showStill(current + 1);
     }
+    
+  });
+}
+  
+  
+
+// Press kit popup (only on the Press Kit page)
+const presskitDialog = document.querySelector("#presskit-dialog");
+
+if (presskitDialog) {
+  const presskitOpen = document.querySelector("#presskit-open");
+  const presskitClose = document.querySelector("#presskit-close");
+
+  presskitOpen.addEventListener("click", function () {
+    presskitDialog.showModal();
+  });
+
+  presskitClose.addEventListener("click", function () {
+    presskitDialog.close();
+  });
+}
+// Start the press kit download after the form is sent
+const presskitFile = document.querySelector("#presskit-file");
+
+if (presskitFile) {
+  presskitFile.click();
+}
+// Thank-you popup after the form is sent
+const thanksDialog = document.querySelector("#presskit-thanks");
+
+if (thanksDialog) {
+  thanksDialog.showModal();
+
+  document.querySelector("#presskit-thanks-close").addEventListener("click", function () {
+    thanksDialog.close();
   });
 }
