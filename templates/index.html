@@ -12,7 +12,7 @@
     <div class="hero-frame" data-state="stby">
 
       <video class="hero-video" muted playsinline preload="metadata"
-             poster="{{ url_for('static', filename='img/hero-poster-placeholder.png') }}">
+         poster="{{ url_for('static', filename='img/hero-poster.jpg') }}"></video>
         <source src="{{ url_for('static', filename='video/hero.mp4') }}" type="video/mp4">
       </video>
 
@@ -109,8 +109,8 @@
 
       <!-- Trailer -->
       <div class="trailer">
-        <img class="trailer-poster" src="{{ url_for('static', filename='img/hero-poster-placeholder.png') }}"
-             alt="Daniel alone at his desk in the edit suite">
+               <img class="trailer-poster" src="{{ url_for('static', filename='img/hero-poster.jpg') }}"
+             alt="Daniel alone at his desk in the edit suite" loading="lazy">
 
         <div class="trailer-overlay">
           {% if TRAILER_URL %}
