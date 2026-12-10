@@ -108,28 +108,14 @@
       </div>
 
       <!-- Trailer -->
+        
       <div class="trailer">
-               <img class="trailer-poster" src="{{ url_for('static', filename='img/hero-poster.jpg') }}"
-             alt="Daniel alone at his desk in the edit suite" loading="lazy">
-
-        <div class="trailer-overlay">
-          {% if TRAILER_URL %}
-            <button class="trailer-play" type="button" aria-label="Play the trailer" data-src="{{ TRAILER_URL }}">
-              <svg width="22" height="26" viewBox="0 0 12 14" aria-hidden="true">
-                <path d="M0 0L12 7L0 14Z" fill="currentColor" />
-              </svg>
-            </button>
-          {% else %}
-            <button class="trailer-play" type="button" aria-label="Trailer coming soon" disabled>
-              <svg width="22" height="26" viewBox="0 0 12 14" aria-hidden="true">
-                <path d="M0 0L12 7L0 14Z" fill="currentColor" />
-              </svg>
-            </button>
-            <p class="trailer-soon">TRAILER COMING SOON</p>
-          {% endif %}
-        </div>
+        <video class="trailer-poster" controls playsinline preload="none"
+               poster="{{ url_for('static', filename='img/hero-poster.jpg') }}">
+          <source src="{{ url_for('static', filename='video/trailer.mp4') }}" type="video/mp4">
+        </video>
       </div>
-
+      
     </div>
   </section>
 
