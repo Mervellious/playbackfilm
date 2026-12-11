@@ -103,7 +103,8 @@ JOURNAL = [
         "layout": "right",
         "banner": "17 November, 12:00: crew call, here we go!",
         "titles": ["Filmmaking: shooting a night scene in the afternoon"],
-        "images": ["16 / 9"],
+        "images": ["journal-shoot.jpg"],
+        "image_alt": "The edit suite set up for the Playback shoot",
         "sections": [
             {
                 "heading": "",

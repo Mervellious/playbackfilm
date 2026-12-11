@@ -17,8 +17,8 @@
       </div>
 
       <figure class="journal-selfie">
-        <div class="placeholder">IMAGE</div>
-        <figcaption>[ Caption ]</figcaption>
+         <img class="journal-photo" src="{{ url_for('static', filename='img/journal-intro.jpg') }}" alt="Shae on the set of Playback">
+       
       </figure>
     </section>
 
@@ -37,7 +37,7 @@
         <div class="entry-text">
           <!-- Image sits inside the text so the text can wrap around it -->
           {% if entry.images %}
-            <div class="placeholder entry-image" style="aspect-ratio: {{ entry.images[0] }}">IMAGE</div>
+              <img class="entry-image" src="{{ url_for('static', filename='img/' + entry.images[0]) }}" alt="{{ entry.image_alt }}" loading="lazy">
           {% endif %}
 
           {% for section in entry.sections %}

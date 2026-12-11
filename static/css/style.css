@@ -1908,3 +1908,14 @@ body.menu-is-open {
 .cta.trailer-start:hover {
   background: var(--electric);
 }
+/* Journal photos */
+.journal-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+img.entry-image {
+  display: block;
+  height: auto;
+}
