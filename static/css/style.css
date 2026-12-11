@@ -1773,10 +1773,7 @@ body.menu-is-open {
   gap: 24px;
 }
 
-.crew-photo {
-  aspect-ratio: 4 / 5;
-  max-width: 320px;
-}
+.crew-photo { aspect-ratio: 4 / 5; max-width: 320px; width: 100%; object-fit: cover; }
 
 .crew-role {
   text-transform: uppercase;

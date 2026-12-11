@@ -109,11 +109,21 @@
 
       <!-- Trailer -->
         
-      <div class="trailer">
-        <video class="trailer-poster" controls playsinline preload="none"
+            <div class="trailer">
+        <video class="trailer-poster trailer-video" playsinline preload="none"
                poster="{{ url_for('static', filename='img/hero-poster.jpg') }}">
           <source src="{{ url_for('static', filename='video/trailer.mp4') }}" type="video/mp4">
         </video>
+
+        <!-- Play button over the trailer -->
+        <div class="trailer-overlay">
+          <button class="cta trailer-start" type="button">
+            <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
+              <path d="M0 0L12 7L0 14Z" fill="currentColor" />
+            </svg>
+            WATCH THE TRAILER
+          </button>
+        </div>
       </div>
       
     </div>

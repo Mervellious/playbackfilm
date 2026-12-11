@@ -208,3 +208,16 @@ if (thanksDialog) {
     thanksDialog.close();
   });
 }
+// Trailer: hide the button and play the video
+const trailerStart = document.querySelector(".trailer-start");
+
+if (trailerStart) {
+  const trailerVideo = document.querySelector(".trailer-video");
+  const trailerOverlay = document.querySelector(".trailer-overlay");
+
+  trailerStart.addEventListener("click", function () {
+    trailerOverlay.style.display = "none";
+    trailerVideo.controls = true;
+    trailerVideo.play();
+  });
+}

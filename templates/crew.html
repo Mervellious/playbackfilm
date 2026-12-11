@@ -12,7 +12,7 @@
     <section class="crew-list">
       {% for person in crew %}
         <article class="crew-member">
-          <div class="placeholder crew-photo">IMAGE</div>
+                      <img class="crew-photo" src="{{ url_for('static', filename='img/profile-img.jpg') }}" alt="" loading="lazy">
 
           <div class="crew-text">
             <p class="crew-role">{{ person.role }}</p>
