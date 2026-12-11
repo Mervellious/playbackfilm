@@ -1903,3 +1903,8 @@ body.menu-is-open {
 .presskit-thanks-text a {
   color: #fff;
 }
+/* Trailer button: solid background so it stands out over the video */
+.cta.trailer-start,
+.cta.trailer-start:hover {
+  background: var(--electric);
+}
